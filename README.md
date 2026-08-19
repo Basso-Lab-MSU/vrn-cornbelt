@@ -21,6 +21,14 @@ Python figure-generation scripts were developed using:
 - matplotlib
 - seaborn
 
+## Reproducing the manuscript
+
+1. Download or clone this repository.
+2. Place `Source_Data.xlsx` in the `data/` directory.
+3. Run the Python scripts in `code/` to generate manuscript figures.
+4. Run `LMM_analysis.R` to reproduce the statistical analyses and supplementary tables.
+
+
 ## Repository contents
 
 ### data
@@ -57,7 +65,7 @@ Contains the de-identified data used to reproduce the figures and tables present
 
 Scripts used to generate the main manuscript figures.
 
-- `YieldHierarchy.py`
+- `Yield_Hierarchy.py`
 
 	Generates:
 
@@ -70,11 +78,37 @@ Scripts used to generate the main manuscript figures.
 	- Source_Data.xlsx
 
 	Output:
-	- Publication-ready PNG figures
+	- PNG figures
 	
-- `TestBoxAnalysis.py`
-- `VRNSavings.py`
+- `Test_Box_Figure.py`
 
+	Generates:
+
+	- Fig3.png
+	- Supp_Fig12a.png
+	- Supp_Fig12b.png
+	- Supp_Table13.csv
+
+	Input:
+	- `Source_Data.xlsx`
+	- Sheet: `Test_Box`
+
+	Output:
+	- PNG figures
+	- CSV file
+
+- `VRN_N_Savings.py`
+
+	Generates:
+
+	- Fig4.png
+
+	Input:
+	- Source_Data.xlsx
+
+	Output:
+	- PNG figures
+	
 ### Statistical analysis
 
 Scripts used for linear mixed-effects model analyses reported in the manuscript.

@@ -286,68 +286,68 @@ if __name__ == "__main__":
     ]
 
 
-        df["YSZ"] = df["gridcode"].replace(
-            {1:"Low & Stable", 3:"Medium & Stable", 5:"High & Stable",
-             10:"Unstable Depression", 20: "Unstable Slope", 30: "Unstable Hilltop",
-             })
+    df["YSZ"] = df["gridcode"].replace(
+        {1:"Low & Stable", 3:"Medium & Stable", 5:"High & Stable",
+            10:"Unstable Depression", 20: "Unstable Slope", 30: "Unstable Hilltop",
+            })
 
-        ###############################################################################
-        # County representation by year
-        #################################################################
-        outfile = os.path.join(outdir, "county_counts.png")
-        df["County, State"] = df["County"] + ", " + df["State"]
-        df.sort_values(["County, State"], inplace=True)
-        color_list = colorblind_distinct_colors(df["County, State"].nunique())
-        df_counts = df.drop_duplicates(subset=["State", "PublicFieldID", "Year"]).groupby(["Year", "County, State"])["PublicFieldID"].count().unstack(fill_value=0)
-        ax = df_counts.plot(
-            kind="bar",
-            stacked=True,
-            figsize=(10, 6),
-            color=color_list
-        )
-        ax.legend(
-            title="County, State",
-            bbox_to_anchor=(1.02, 1),   # x >1 moves it outside right
-            loc="upper left",
-        )
+    ###############################################################################
+    # County representation by year
+    #################################################################
+    outfile = os.path.join(outdir, "county_counts.png")
+    df["County, State"] = df["County"] + ", " + df["State"]
+    df.sort_values(["County, State"], inplace=True)
+    color_list = colorblind_distinct_colors(df["County, State"].nunique())
+    df_counts = df.drop_duplicates(subset=["State", "PublicFieldID", "Year"]).groupby(["Year", "County, State"])["PublicFieldID"].count().unstack(fill_value=0)
+    ax = df_counts.plot(
+        kind="bar",
+        stacked=True,
+        figsize=(10, 6),
+        color=color_list
+    )
+    ax.legend(
+        title="County, State",
+        bbox_to_anchor=(1.02, 1),   # x >1 moves it outside right
+        loc="upper left",
+    )
 
-        plt.xlabel("Year")
-        plt.ylabel("Number of Fields")
-        plt.tight_layout()
-        plt.savefig(outfile, dpi=300, bbox_inches="tight")
-        plt.close()
+    plt.xlabel("Year")
+    plt.ylabel("Number of Fields")
+    plt.tight_layout()
+    plt.savefig(outfile, dpi=300, bbox_inches="tight")
+    plt.close()
 
-        ###############################################################################
-        # Distribution of uniform N rates
-        ###############################################################################
-        outfile = os.path.join(outdir, "distribution_uniform_N_rates_colored_by_state.png")
-        df_fieldyear_rates = df.drop_duplicates(subset=["State", "PublicFieldID", "Year"])
-        df_fieldyear_rates["TAN_kgha"] = df_fieldyear_rates["TAN_lbac"] * 1.121
+    ###############################################################################
+    # Distribution of uniform N rates
+    ###############################################################################
+    outfile = os.path.join(outdir, "distribution_uniform_N_rates_colored_by_state.png")
+    df_fieldyear_rates = df.drop_duplicates(subset=["State", "PublicFieldID", "Year"])
+    df_fieldyear_rates["TAN_kgha"] = df_fieldyear_rates["TAN_lbac"] * 1.121
 
-        plt.figure(figsize=(10, 6))
-        sns.histplot(
-            data=df_fieldyear_rates,
-            x="TAN_kgha",  # your N variable
-            bins=15  # adjust as needed
-        )
-        plt.xlabel("Total N applied (kg N ha$^{-1}$)")
-        plt.ylabel("Number of field-years")
-        plt.tight_layout()
-        plt.savefig(outfile, dpi=300, bbox_inches="tight")
-        plt.close()
+    plt.figure(figsize=(10, 6))
+    sns.histplot(
+        data=df_fieldyear_rates,
+        x="TAN_kgha",  # your N variable
+        bins=15  # adjust as needed
+    )
+    plt.xlabel("Total N applied (kg N ha$^{-1}$)")
+    plt.ylabel("Number of field-years")
+    plt.tight_layout()
+    plt.savefig(outfile, dpi=300, bbox_inches="tight")
+    plt.close()
 
 
-        # Set the stability zone colors in order.
-        ysz_colors = ["#fbb4b9", "#f768a1", "#c51b8a", "#F0E442", "#33a02c", "#0072b2"]
+    # Set the stability zone colors in order.
+    ysz_colors = ["#fbb4b9", "#f768a1", "#c51b8a", "#F0E442", "#33a02c", "#0072b2"]
 
-        ####
-        # HS, MS, LS ONLY
-        df_stable = df.loc[df["gridcode"].isin([1, 3, 5]), :].copy()
-        df_stable = assign_ysz(df_stable)
+    ####
+    # HS, MS, LS ONLY
+    df_stable = df.loc[df["gridcode"].isin([1, 3, 5]), :].copy()
+    df_stable = assign_ysz(df_stable)
 
-        # Unstable ONLY.
-        df_unstable = df.loc[df["gridcode"].isin([10, 20, 30]), :].copy()
-        df_unstable = assign_ysz(df_unstable)
+    # Unstable ONLY.
+    df_unstable = df.loc[df["gridcode"].isin([10, 20, 30]), :].copy()
+    df_unstable = assign_ysz(df_unstable)
 
     for var in var_list:
 
