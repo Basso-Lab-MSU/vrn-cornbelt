@@ -1,0 +1,169 @@
+<?xml version="1.0" ?>
+<SDB>
+  <Soils>
+    <Soil SoilID="186062" SlDesc="Typic Haplaquolls" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.16" CN2="83.0" PondMax="20">
+      <Layer ZLYR="25" LL="0.1282" DUL="0.2759" SAT="0.4264" SHF="1.00" SWCN="0.4584" BD="1.52" OC="3.19" Clay="16" Silt="40" Stones="0" TotN="0.2750" pH="7.0" CaCo="0"/>
+      <Layer ZLYR="61" LL="0.1952" DUL="0.3279" SAT="0.3774" SHF="0.63" SWCN="0.0351" BD="1.65" OC="0.14" Clay="31" Silt="49" Stones="0" TotN="0.0125" pH="7.0" CaCo="0"/>
+      <Layer ZLYR="152" LL="0.1235" DUL="0.2562" SAT="0.3887" SHF="0.27" SWCN="0.4123" BD="1.62" OC="0.14" Clay="10" Silt="57" Stones="0" TotN="0.0125" pH="7.9" CaCo="10"/>
+    </Soil>
+    <Soil SoilID="186064" SlDesc="" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="" CN2="67.0" PondMax="20">
+      <Layer ZLYR="30" LL="0.1097" DUL="0.1976" SAT="0.4075" SHF="1.00" SWCN="1.7419" BD="1.57" OC="0.44" Clay="5" Silt="1" Stones="0" TotN="0.0375" pH="5.8" CaCo="0"/>
+      <Layer ZLYR="152" LL="0.1097" DUL="0.1976" SAT="0.4075" SHF="0.34" SWCN="1.7419" BD="1.57" OC="0.44" Clay="5" Silt="1" Stones="0" TotN="0.0375" pH="5.8" CaCo="0"/>
+    </Soil>
+    <Soil SoilID="186065" SlDesc="Mollic Psammaquents" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.16" CN2="67.0" PondMax="20">
+      <Layer ZLYR="15" LL="0.1043" DUL="0.2416" SAT="0.4340" SHF="1.00" SWCN="0.9778" BD="1.50" OC="4.06" Clay="9" Silt="6" Stones="3" TotN="0.3500" pH="6.7" CaCo="0"/>
+      <Layer ZLYR="30" LL="0.0883" DUL="0.2003" SAT="0.3962" SHF="1.00" SWCN="1.4737" BD="1.60" OC="0.46" Clay="5" Silt="6" Stones="3" TotN="0.0400" pH="6.7" CaCo="0"/>
+      <Layer ZLYR="152" LL="0.0883" DUL="0.2003" SAT="0.3962" SHF="0.34" SWCN="1.4737" BD="1.60" OC="0.46" Clay="5" Silt="6" Stones="3" TotN="0.0400" pH="6.7" CaCo="0"/>
+    </Soil>
+    <Soil SoilID="186066" SlDesc="Typic Haplaquolls" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.16" CN2="67.0" PondMax="20">
+      <Layer ZLYR="38" LL="0.1127" DUL="0.2254" SAT="0.4491" SHF="0.82" SWCN="1.5188" BD="1.46" OC="4.06" Clay="6" Silt="2" Stones="0" TotN="0.3500" pH="6.5" CaCo="0"/>
+      <Layer ZLYR="91" LL="0.1116" DUL="0.2087" SAT="0.3962" SHF="0.48" SWCN="1.2447" BD="1.60" OC="0.14" Clay="7" Silt="2" Stones="0" TotN="0.0125" pH="6.7" CaCo="0"/>
+      <Layer ZLYR="152" LL="0.1120" DUL="0.1983" SAT="0.3962" SHF="0.21" SWCN="1.5344" BD="1.60" OC="0.14" Clay="5" Silt="1" Stones="0" TotN="0.0125" pH="7.5" CaCo="0"/>
+    </Soil>
+    <Soil SoilID="186068" SlDesc="Typic Glossudalfs" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.23" CN2="77.0" PondMax="20">
+      <Layer ZLYR="20" LL="0.0865" DUL="0.2187" SAT="0.4264" SHF="1.00" SWCN="1.3908" BD="1.52" OC="1.16" Clay="8" Silt="26" Stones="5" TotN="0.1000" pH="6.2" CaCo="0"/>
+      <Layer ZLYR="36" LL="0.0935" DUL="0.2204" SAT="0.3925" SHF="0.75" SWCN="0.9389" BD="1.61" OC="0.14" Clay="8" Silt="26" Stones="5" TotN="0.0125" pH="6.2" CaCo="0"/>
+      <Layer ZLYR="132" LL="0.0935" DUL="0.2204" SAT="0.3925" SHF="0.37" SWCN="0.9389" BD="1.61" OC="0.14" Clay="8" Silt="26" Stones="5" TotN="0.0125" pH="6.2" CaCo="0"/>
+      <Layer ZLYR="152" LL="0.1045" DUL="0.2216" SAT="0.3547" SHF="0.15" SWCN="0.5566" BD="1.71" OC="0.14" Clay="8" Silt="8" Stones="5" TotN="0.0125" pH="7.9" CaCo="10"/>
+    </Soil>
+    <Soil SoilID="186069" SlDesc="Typic Glossudalfs" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.23" CN2="77.0" PondMax="20">
+      <Layer ZLYR="20" LL="0.0865" DUL="0.2187" SAT="0.4264" SHF="1.00" SWCN="1.3908" BD="1.52" OC="1.16" Clay="8" Silt="26" Stones="5" TotN="0.1000" pH="6.2" CaCo="0"/>
+      <Layer ZLYR="36" LL="0.0935" DUL="0.2204" SAT="0.3925" SHF="0.75" SWCN="0.9389" BD="1.61" OC="0.14" Clay="8" Silt="26" Stones="5" TotN="0.0125" pH="6.2" CaCo="0"/>
+      <Layer ZLYR="132" LL="0.0935" DUL="0.2204" SAT="0.3925" SHF="0.37" SWCN="0.9389" BD="1.61" OC="0.14" Clay="8" Silt="26" Stones="5" TotN="0.0125" pH="6.2" CaCo="0"/>
+      <Layer ZLYR="152" LL="0.1045" DUL="0.2216" SAT="0.3547" SHF="0.15" SWCN="0.5566" BD="1.71" OC="0.14" Clay="8" Silt="8" Stones="5" TotN="0.0125" pH="7.9" CaCo="10"/>
+    </Soil>
+    <Soil SoilID="186070" SlDesc="Typic Glossudalfs" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.23" CN2="77.0" PondMax="20">
+      <Layer ZLYR="20" LL="0.0865" DUL="0.2187" SAT="0.4264" SHF="1.00" SWCN="1.3908" BD="1.52" OC="1.16" Clay="8" Silt="26" Stones="5" TotN="0.1000" pH="6.2" CaCo="0"/>
+      <Layer ZLYR="36" LL="0.0935" DUL="0.2204" SAT="0.3925" SHF="0.75" SWCN="0.9389" BD="1.61" OC="0.14" Clay="8" Silt="26" Stones="5" TotN="0.0125" pH="6.2" CaCo="0"/>
+      <Layer ZLYR="132" LL="0.0935" DUL="0.2204" SAT="0.3925" SHF="0.37" SWCN="0.9389" BD="1.61" OC="0.14" Clay="8" Silt="26" Stones="5" TotN="0.0125" pH="6.2" CaCo="0"/>
+      <Layer ZLYR="152" LL="0.1045" DUL="0.2216" SAT="0.3547" SHF="0.15" SWCN="0.5566" BD="1.71" OC="0.14" Clay="8" Silt="8" Stones="5" TotN="0.0125" pH="7.9" CaCo="10"/>
+    </Soil>
+    <Soil SoilID="186071" SlDesc="Typic Glossudalfs" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.23" CN2="77.0" PondMax="20">
+      <Layer ZLYR="20" LL="0.0865" DUL="0.2187" SAT="0.4264" SHF="1.00" SWCN="1.3908" BD="1.52" OC="1.16" Clay="8" Silt="26" Stones="5" TotN="0.1000" pH="6.2" CaCo="0"/>
+      <Layer ZLYR="36" LL="0.0935" DUL="0.2204" SAT="0.3925" SHF="0.75" SWCN="0.9389" BD="1.61" OC="0.14" Clay="8" Silt="26" Stones="5" TotN="0.0125" pH="6.2" CaCo="0"/>
+      <Layer ZLYR="132" LL="0.0935" DUL="0.2204" SAT="0.3925" SHF="0.37" SWCN="0.9389" BD="1.61" OC="0.14" Clay="8" Silt="26" Stones="5" TotN="0.0125" pH="6.2" CaCo="0"/>
+      <Layer ZLYR="152" LL="0.1045" DUL="0.2216" SAT="0.3547" SHF="0.15" SWCN="0.5566" BD="1.71" OC="0.14" Clay="8" Silt="8" Stones="5" TotN="0.0125" pH="7.9" CaCo="10"/>
+    </Soil>
+    <Soil SoilID="186073" SlDesc="Typic Hapludalfs" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.30" CN2="83.0" PondMax="20">
+      <Layer ZLYR="25" LL="0.1311" DUL="0.2671" SAT="0.3547" SHF="1.00" SWCN="0.1659" BD="1.71" OC="0.87" Clay="11" Silt="41" Stones="0" TotN="0.0750" pH="5.8" CaCo="0"/>
+      <Layer ZLYR="30" LL="0.1623" DUL="0.2949" SAT="0.3358" SHF="1.00" SWCN="0.0297" BD="1.76" OC="0.23" Clay="23" Silt="26" Stones="0" TotN="0.0200" pH="5.4" CaCo="0"/>
+      <Layer ZLYR="69" LL="0.1623" DUL="0.2949" SAT="0.3358" SHF="0.58" SWCN="0.0297" BD="1.76" OC="0.23" Clay="23" Silt="26" Stones="0" TotN="0.0200" pH="5.4" CaCo="0"/>
+      <Layer ZLYR="89" LL="0.1103" DUL="0.2386" SAT="0.3811" SHF="0.40" SWCN="0.5505" BD="1.64" OC="0.12" Clay="12" Silt="17" Stones="0" TotN="0.0100" pH="5.0" CaCo="0"/>
+      <Layer ZLYR="133" LL="0.0914" DUL="0.2002" SAT="0.3925" SHF="0.25" SWCN="1.4223" BD="1.61" OC="0.00" Clay="5" Silt="8" Stones="0" TotN="0.0000" pH="5.5" CaCo="0"/>
+      <Layer ZLYR="200" LL="0.0723" DUL="0.1549" SAT="0.3962" SHF="0.09" SWCN="3.7405" BD="1.60" OC="0.00" Clay="1" Silt="3" Stones="2" TotN="0.0000" pH="7.8" CaCo="10"/>
+    </Soil>
+    <Soil SoilID="186074" SlDesc="Typic Hapludalfs" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.30" CN2="83.0" PondMax="20">
+      <Layer ZLYR="25" LL="0.1311" DUL="0.2671" SAT="0.3547" SHF="1.00" SWCN="0.1659" BD="1.71" OC="0.87" Clay="11" Silt="41" Stones="0" TotN="0.0750" pH="5.8" CaCo="0"/>
+      <Layer ZLYR="30" LL="0.1623" DUL="0.2949" SAT="0.3358" SHF="1.00" SWCN="0.0297" BD="1.76" OC="0.23" Clay="23" Silt="26" Stones="0" TotN="0.0200" pH="5.4" CaCo="0"/>
+      <Layer ZLYR="69" LL="0.1623" DUL="0.2949" SAT="0.3358" SHF="0.58" SWCN="0.0297" BD="1.76" OC="0.23" Clay="23" Silt="26" Stones="0" TotN="0.0200" pH="5.4" CaCo="0"/>
+      <Layer ZLYR="89" LL="0.1103" DUL="0.2386" SAT="0.3811" SHF="0.40" SWCN="0.5505" BD="1.64" OC="0.12" Clay="12" Silt="17" Stones="0" TotN="0.0100" pH="5.0" CaCo="0"/>
+      <Layer ZLYR="133" LL="0.0914" DUL="0.2002" SAT="0.3925" SHF="0.25" SWCN="1.4223" BD="1.61" OC="0.00" Clay="5" Silt="8" Stones="0" TotN="0.0000" pH="5.5" CaCo="0"/>
+      <Layer ZLYR="200" LL="0.0723" DUL="0.1549" SAT="0.3962" SHF="0.09" SWCN="3.7405" BD="1.60" OC="0.00" Clay="1" Silt="3" Stones="2" TotN="0.0000" pH="7.8" CaCo="10"/>
+    </Soil>
+    <Soil SoilID="186075" SlDesc="Typic Hapludalfs" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.30" CN2="83.0" PondMax="20">
+      <Layer ZLYR="23" LL="0.1311" DUL="0.2671" SAT="0.3547" SHF="1.00" SWCN="0.1659" BD="1.71" OC="0.87" Clay="11" Silt="41" Stones="0" TotN="0.0750" pH="5.8" CaCo="0"/>
+      <Layer ZLYR="30" LL="0.1623" DUL="0.2949" SAT="0.3358" SHF="1.00" SWCN="0.0297" BD="1.76" OC="0.23" Clay="23" Silt="26" Stones="0" TotN="0.0200" pH="5.4" CaCo="0"/>
+      <Layer ZLYR="69" LL="0.1623" DUL="0.2949" SAT="0.3358" SHF="0.58" SWCN="0.0297" BD="1.76" OC="0.23" Clay="23" Silt="26" Stones="0" TotN="0.0200" pH="5.4" CaCo="0"/>
+      <Layer ZLYR="89" LL="0.1103" DUL="0.2386" SAT="0.3811" SHF="0.40" SWCN="0.5505" BD="1.64" OC="0.12" Clay="12" Silt="17" Stones="0" TotN="0.0100" pH="5.0" CaCo="0"/>
+      <Layer ZLYR="133" LL="0.0914" DUL="0.2002" SAT="0.3925" SHF="0.25" SWCN="1.4223" BD="1.61" OC="0.00" Clay="5" Silt="8" Stones="0" TotN="0.0000" pH="5.5" CaCo="0"/>
+      <Layer ZLYR="200" LL="0.0723" DUL="0.1549" SAT="0.3962" SHF="0.09" SWCN="3.7405" BD="1.60" OC="0.00" Clay="1" Silt="3" Stones="2" TotN="0.0000" pH="7.8" CaCo="10"/>
+    </Soil>
+    <Soil SoilID="186076" SlDesc="Typic Hapludalfs" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.30" CN2="77.0" PondMax="20">
+      <Layer ZLYR="25" LL="0.1266" DUL="0.2618" SAT="0.4113" SHF="1.00" SWCN="0.5027" BD="1.56" OC="1.16" Clay="16" Silt="39" Stones="3" TotN="0.1000" pH="6.2" CaCo="0"/>
+      <Layer ZLYR="30" LL="0.1627" DUL="0.2920" SAT="0.3283" SHF="1.00" SWCN="0.0238" BD="1.78" OC="0.14" Clay="26" Silt="18" Stones="3" TotN="0.0125" pH="6.2" CaCo="0"/>
+      <Layer ZLYR="86" LL="0.1627" DUL="0.2920" SAT="0.3283" SHF="0.52" SWCN="0.0238" BD="1.78" OC="0.14" Clay="26" Silt="18" Stones="3" TotN="0.0125" pH="6.2" CaCo="0"/>
+      <Layer ZLYR="112" LL="0.1030" DUL="0.2204" SAT="0.3660" SHF="0.30" SWCN="0.6735" BD="1.68" OC="0.14" Clay="8" Silt="8" Stones="3" TotN="0.0125" pH="6.5" CaCo="0"/>
+      <Layer ZLYR="152" LL="0.1052" DUL="0.1985" SAT="0.3660" SHF="0.18" SWCN="1.0974" BD="1.68" OC="0.14" Clay="4" Silt="1" Stones="3" TotN="0.0125" pH="7.9" CaCo="18"/>
+    </Soil>
+    <Soil SoilID="186077" SlDesc="Mollic Haplaquepts" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.09" CN2="83.0" PondMax="20">
+      <Layer ZLYR="18" LL="0.1696" DUL="0.3233" SAT="0.3623" SHF="1.00" SWCN="0.0224" BD="1.69" OC="4.35" Clay="31" Silt="49" Stones="0" TotN="0.3750" pH="6.7" CaCo="0"/>
+      <Layer ZLYR="30" LL="0.1697" DUL="0.3025" SAT="0.3396" SHF="1.00" SWCN="0.0233" BD="1.75" OC="0.14" Clay="42" Silt="50" Stones="0" TotN="0.0125" pH="7.3" CaCo="0"/>
+      <Layer ZLYR="58" LL="0.1697" DUL="0.3025" SAT="0.3396" SHF="0.62" SWCN="0.0233" BD="1.75" OC="0.14" Clay="42" Silt="50" Stones="0" TotN="0.0125" pH="7.3" CaCo="0"/>
+      <Layer ZLYR="152" LL="0.1489" DUL="0.2816" SAT="0.3170" SHF="0.27" SWCN="0.0243" BD="1.81" OC="0.14" Clay="29" Silt="52" Stones="0" TotN="0.0125" pH="7.9" CaCo="20"/>
+    </Soil>
+    <Soil SoilID="186078" SlDesc="Haplic Glossudalfs" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.30" CN2="83.0" PondMax="20">
+      <Layer ZLYR="23" LL="0.1348" DUL="0.2722" SAT="0.3736" SHF="1.00" SWCN="0.2142" BD="1.66" OC="1.16" Clay="15" Silt="35" Stones="0" TotN="0.1000" pH="6.1" CaCo="0"/>
+      <Layer ZLYR="41" LL="0.1657" DUL="0.2990" SAT="0.3358" SHF="0.71" SWCN="0.0234" BD="1.76" OC="0.29" Clay="28" Silt="32" Stones="0" TotN="0.0250" pH="6.4" CaCo="0"/>
+      <Layer ZLYR="92" LL="0.1484" DUL="0.2816" SAT="0.3170" SHF="0.47" SWCN="0.0243" BD="1.81" OC="0.29" Clay="28" Silt="28" Stones="0" TotN="0.0250" pH="7.0" CaCo="0"/>
+      <Layer ZLYR="200" LL="0.1319" DUL="0.2643" SAT="0.2981" SHF="0.14" SWCN="0.0253" BD="1.86" OC="0.12" Clay="19" Silt="37" Stones="0" TotN="0.0100" pH="8.1" CaCo="25"/>
+    </Soil>
+    <Soil SoilID="186079" SlDesc="Haplic Glossudalfs" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.30" CN2="83.0" PondMax="20">
+      <Layer ZLYR="20" LL="0.1348" DUL="0.2722" SAT="0.3736" SHF="1.00" SWCN="0.2142" BD="1.66" OC="1.16" Clay="15" Silt="35" Stones="0" TotN="0.1000" pH="6.1" CaCo="0"/>
+      <Layer ZLYR="41" LL="0.1657" DUL="0.2990" SAT="0.3358" SHF="0.72" SWCN="0.0234" BD="1.76" OC="0.29" Clay="28" Silt="32" Stones="0" TotN="0.0250" pH="6.4" CaCo="0"/>
+      <Layer ZLYR="92" LL="0.1484" DUL="0.2816" SAT="0.3170" SHF="0.47" SWCN="0.0243" BD="1.81" OC="0.29" Clay="28" Silt="28" Stones="0" TotN="0.0250" pH="7.0" CaCo="0"/>
+      <Layer ZLYR="200" LL="0.1319" DUL="0.2643" SAT="0.2981" SHF="0.14" SWCN="0.0253" BD="1.86" OC="0.12" Clay="19" Silt="37" Stones="0" TotN="0.0100" pH="8.1" CaCo="25"/>
+    </Soil>
+    <Soil SoilID="186080" SlDesc="Haplic Glossudalfs" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.30" CN2="83.0" PondMax="20">
+      <Layer ZLYR="18" LL="0.1348" DUL="0.2722" SAT="0.3736" SHF="1.00" SWCN="0.2142" BD="1.66" OC="1.16" Clay="15" Silt="35" Stones="0" TotN="0.1000" pH="6.1" CaCo="0"/>
+      <Layer ZLYR="39" LL="0.1657" DUL="0.2990" SAT="0.3358" SHF="0.74" SWCN="0.0234" BD="1.76" OC="0.29" Clay="28" Silt="32" Stones="0" TotN="0.0250" pH="6.4" CaCo="0"/>
+      <Layer ZLYR="89" LL="0.1484" DUL="0.2816" SAT="0.3170" SHF="0.49" SWCN="0.0243" BD="1.81" OC="0.29" Clay="28" Silt="28" Stones="0" TotN="0.0250" pH="7.0" CaCo="0"/>
+      <Layer ZLYR="200" LL="0.1319" DUL="0.2643" SAT="0.2981" SHF="0.14" SWCN="0.0253" BD="1.86" OC="0.12" Clay="19" Silt="37" Stones="0" TotN="0.0100" pH="8.1" CaCo="25"/>
+    </Soil>
+    <Soil SoilID="186081" SlDesc="Haplic Glossudalfs" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.30" CN2="83.0" PondMax="20">
+      <Layer ZLYR="8" LL="0.1348" DUL="0.2722" SAT="0.3736" SHF="1.00" SWCN="0.2142" BD="1.66" OC="1.16" Clay="15" Silt="35" Stones="0" TotN="0.1000" pH="6.1" CaCo="0"/>
+      <Layer ZLYR="18" LL="0.1162" DUL="0.2507" SAT="0.4113" SHF="1.00" SWCN="0.6334" BD="1.56" OC="0.58" Clay="15" Silt="35" Stones="0" TotN="0.0500" pH="6.1" CaCo="0"/>
+      <Layer ZLYR="39" LL="0.1657" DUL="0.2990" SAT="0.3358" SHF="0.74" SWCN="0.0234" BD="1.76" OC="0.29" Clay="28" Silt="32" Stones="0" TotN="0.0250" pH="6.4" CaCo="0"/>
+      <Layer ZLYR="89" LL="0.1484" DUL="0.2816" SAT="0.3170" SHF="0.49" SWCN="0.0243" BD="1.81" OC="0.29" Clay="28" Silt="28" Stones="0" TotN="0.0250" pH="7.0" CaCo="0"/>
+      <Layer ZLYR="200" LL="0.1319" DUL="0.2643" SAT="0.2981" SHF="0.14" SWCN="0.0253" BD="1.86" OC="0.12" Clay="19" Silt="37" Stones="0" TotN="0.0100" pH="8.1" CaCo="25"/>
+    </Soil>
+    <Soil SoilID="186083" SlDesc="Udollic Ochraqualfs" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.23" CN2="83.0" PondMax="20">
+      <Layer ZLYR="23" LL="0.1334" DUL="0.2797" SAT="0.4075" SHF="1.00" SWCN="0.3223" BD="1.57" OC="2.90" Clay="15" Silt="41" Stones="0" TotN="0.2500" pH="7.0" CaCo="0"/>
+      <Layer ZLYR="61" LL="0.1594" DUL="0.2920" SAT="0.3283" SHF="0.64" SWCN="0.0238" BD="1.78" OC="0.14" Clay="30" Silt="36" Stones="0" TotN="0.0125" pH="6.7" CaCo="0"/>
+      <Layer ZLYR="145" LL="0.0949" DUL="0.2100" SAT="0.3509" SHF="0.28" SWCN="0.6948" BD="1.72" OC="0.14" Clay="5" Silt="10" Stones="5" TotN="0.0125" pH="7.5" CaCo="18"/>
+      <Layer ZLYR="188" LL="0.1420" DUL="0.2747" SAT="0.3094" SHF="0.09" SWCN="0.0247" BD="1.83" OC="0.14" Clay="38" Silt="32" Stones="0" TotN="0.0125" pH="8.2" CaCo="30"/>
+    </Soil>
+    <Soil SoilID="186084" SlDesc="Glossic Hapludalfs" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.23" CN2="87.0" PondMax="20">
+      <Layer ZLYR="18" LL="0.1480" DUL="0.2856" SAT="0.3736" SHF="1.00" SWCN="0.1464" BD="1.66" OC="1.16" Clay="18" Silt="40" Stones="0" TotN="0.1000" pH="6.2" CaCo="0"/>
+      <Layer ZLYR="36" LL="0.1510" DUL="0.2851" SAT="0.3208" SHF="0.75" SWCN="0.0241" BD="1.80" OC="0.44" Clay="31" Silt="35" Stones="0" TotN="0.0375" pH="6.0" CaCo="0"/>
+      <Layer ZLYR="69" LL="0.1207" DUL="0.2538" SAT="0.2868" SHF="0.56" SWCN="0.0260" BD="1.89" OC="0.23" Clay="38" Silt="33" Stones="0" TotN="0.0200" pH="6.8" CaCo="0"/>
+      <Layer ZLYR="200" LL="0.1419" DUL="0.2747" SAT="0.3094" SHF="0.17" SWCN="0.0247" BD="1.83" OC="0.17" Clay="30" Silt="35" Stones="0" TotN="0.0150" pH="8.1" CaCo="18"/>
+    </Soil>
+    <Soil SoilID="186085" SlDesc="Haplic Glossudalfs" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.30" CN2="83.0" PondMax="20">
+      <Layer ZLYR="20" LL="0.1246" DUL="0.2599" SAT="0.4264" SHF="1.00" SWCN="0.6327" BD="1.52" OC="1.16" Clay="18" Silt="38" Stones="3" TotN="0.1000" pH="6.7" CaCo="0"/>
+      <Layer ZLYR="36" LL="0.1793" DUL="0.3094" SAT="0.3472" SHF="0.75" SWCN="0.0230" BD="1.73" OC="0.14" Clay="29" Silt="50" Stones="3" TotN="0.0125" pH="6.7" CaCo="0"/>
+      <Layer ZLYR="66" LL="0.1413" DUL="0.2712" SAT="0.3057" SHF="0.57" SWCN="0.0249" BD="1.84" OC="0.14" Clay="42" Silt="48" Stones="3" TotN="0.0125" pH="7.0" CaCo="5"/>
+      <Layer ZLYR="152" LL="0.1067" DUL="0.2365" SAT="0.2679" SHF="0.26" SWCN="0.0272" BD="1.94" OC="0.14" Clay="37" Silt="52" Stones="3" TotN="0.0125" pH="8.2" CaCo="30"/>
+    </Soil>
+    <Soil SoilID="186086" SlDesc="Haplic Glossudalfs" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.30" CN2="83.0" PondMax="20">
+      <Layer ZLYR="20" LL="0.1246" DUL="0.2599" SAT="0.4264" SHF="1.00" SWCN="0.6327" BD="1.52" OC="1.16" Clay="18" Silt="38" Stones="3" TotN="0.1000" pH="6.7" CaCo="0"/>
+      <Layer ZLYR="36" LL="0.1793" DUL="0.3094" SAT="0.3472" SHF="0.75" SWCN="0.0230" BD="1.73" OC="0.14" Clay="29" Silt="50" Stones="3" TotN="0.0125" pH="6.7" CaCo="0"/>
+      <Layer ZLYR="66" LL="0.1413" DUL="0.2712" SAT="0.3057" SHF="0.57" SWCN="0.0249" BD="1.84" OC="0.14" Clay="42" Silt="48" Stones="3" TotN="0.0125" pH="7.0" CaCo="5"/>
+      <Layer ZLYR="152" LL="0.1067" DUL="0.2365" SAT="0.2679" SHF="0.26" SWCN="0.0272" BD="1.94" OC="0.14" Clay="37" Silt="52" Stones="3" TotN="0.0125" pH="8.2" CaCo="30"/>
+    </Soil>
+    <Soil SoilID="186087" SlDesc="Typic Hapludalfs" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.30" CN2="67.0" PondMax="20">
+      <Layer ZLYR="21" LL="0.0883" DUL="0.2188" SAT="0.4038" SHF="1.00" SWCN="1.1029" BD="1.58" OC="0.76" Clay="7" Silt="20" Stones="0" TotN="0.0655" pH="6.0" CaCo="0"/>
+      <Layer ZLYR="33" LL="0.0878" DUL="0.2159" SAT="0.4264" SHF="0.75" SWCN="1.4645" BD="1.52" OC="0.19" Clay="10" Silt="18" Stones="0" TotN="0.0165" pH="6.3" CaCo="0"/>
+      <Layer ZLYR="91" LL="0.1117" DUL="0.2396" SAT="0.4038" SHF="0.50" SWCN="0.7241" BD="1.58" OC="0.23" Clay="16" Silt="11" Stones="0" TotN="0.0200" pH="6.2" CaCo="0"/>
+      <Layer ZLYR="139" LL="0.0861" DUL="0.1959" SAT="0.4264" SHF="0.23" SWCN="2.1353" BD="1.52" OC="0.20" Clay="6" Silt="7" Stones="0" TotN="0.0170" pH="6.2" CaCo="0"/>
+      <Layer ZLYR="200" LL="0.0864" DUL="0.1755" SAT="0.3925" SHF="0.08" SWCN="2.3564" BD="1.61" OC="0.12" Clay="2" Silt="5" Stones="0" TotN="0.0105" pH="8.0" CaCo="27"/>
+    </Soil>
+    <Soil SoilID="186088" SlDesc="Typic Hapludalfs" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.30" CN2="67.0" PondMax="20">
+      <Layer ZLYR="21" LL="0.0883" DUL="0.2188" SAT="0.4038" SHF="1.00" SWCN="1.1029" BD="1.58" OC="0.76" Clay="7" Silt="20" Stones="0" TotN="0.0655" pH="6.0" CaCo="0"/>
+      <Layer ZLYR="33" LL="0.0878" DUL="0.2159" SAT="0.4264" SHF="0.75" SWCN="1.4645" BD="1.52" OC="0.19" Clay="10" Silt="18" Stones="0" TotN="0.0165" pH="6.3" CaCo="0"/>
+      <Layer ZLYR="91" LL="0.1117" DUL="0.2396" SAT="0.4038" SHF="0.50" SWCN="0.7241" BD="1.58" OC="0.23" Clay="16" Silt="11" Stones="0" TotN="0.0200" pH="6.2" CaCo="0"/>
+      <Layer ZLYR="139" LL="0.0861" DUL="0.1959" SAT="0.4264" SHF="0.23" SWCN="2.1353" BD="1.52" OC="0.20" Clay="6" Silt="7" Stones="0" TotN="0.0170" pH="6.2" CaCo="0"/>
+      <Layer ZLYR="200" LL="0.0864" DUL="0.1755" SAT="0.3925" SHF="0.08" SWCN="2.3564" BD="1.61" OC="0.12" Clay="2" Silt="5" Stones="0" TotN="0.0105" pH="8.0" CaCo="27"/>
+    </Soil>
+    <Soil SoilID="186089" SlDesc="Typic Hapludalfs" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.17" CN2="67.0" PondMax="20">
+      <Layer ZLYR="18" LL="0.0869" DUL="0.2174" SAT="0.4075" SHF="1.00" SWCN="1.1790" BD="1.57" OC="0.76" Clay="7" Silt="20" Stones="0" TotN="0.0655" pH="6.0" CaCo="0"/>
+      <Layer ZLYR="30" LL="0.0892" DUL="0.2174" SAT="0.4226" SHF="1.00" SWCN="1.3753" BD="1.53" OC="0.19" Clay="10" Silt="18" Stones="0" TotN="0.0165" pH="6.3" CaCo="0"/>
+      <Layer ZLYR="88" LL="0.1133" DUL="0.2411" SAT="0.4000" SHF="0.52" SWCN="0.6699" BD="1.59" OC="0.23" Clay="16" Silt="11" Stones="0" TotN="0.0200" pH="6.2" CaCo="0"/>
+      <Layer ZLYR="136" LL="0.0861" DUL="0.1959" SAT="0.4264" SHF="0.25" SWCN="2.1353" BD="1.52" OC="0.20" Clay="6" Silt="7" Stones="0" TotN="0.0170" pH="6.2" CaCo="0"/>
+      <Layer ZLYR="200" LL="0.0853" DUL="0.1744" SAT="0.3962" SHF="0.09" SWCN="2.4938" BD="1.60" OC="0.12" Clay="2" Silt="5" Stones="0" TotN="0.0105" pH="8.0" CaCo="27"/>
+    </Soil>
+    <Soil SoilID="186090" SlDesc="Typic Hapludalfs" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.17" CN2="67.0" PondMax="20">
+      <Layer ZLYR="17" LL="0.0869" DUL="0.2174" SAT="0.4075" SHF="1.00" SWCN="1.1790" BD="1.57" OC="0.76" Clay="7" Silt="20" Stones="0" TotN="0.0655" pH="6.0" CaCo="0"/>
+      <Layer ZLYR="29" LL="0.0892" DUL="0.2174" SAT="0.4226" SHF="1.00" SWCN="1.3753" BD="1.53" OC="0.19" Clay="10" Silt="18" Stones="0" TotN="0.0165" pH="6.3" CaCo="0"/>
+      <Layer ZLYR="30" LL="0.1133" DUL="0.2411" SAT="0.4000" SHF="1.00" SWCN="0.6699" BD="1.59" OC="0.23" Clay="16" Silt="11" Stones="0" TotN="0.0200" pH="6.2" CaCo="0"/>
+      <Layer ZLYR="87" LL="0.1133" DUL="0.2411" SAT="0.4000" SHF="0.52" SWCN="0.6699" BD="1.59" OC="0.23" Clay="16" Silt="11" Stones="0" TotN="0.0200" pH="6.2" CaCo="0"/>
+      <Layer ZLYR="135" LL="0.0861" DUL="0.1959" SAT="0.4264" SHF="0.25" SWCN="2.1353" BD="1.52" OC="0.20" Clay="6" Silt="7" Stones="0" TotN="0.0170" pH="6.2" CaCo="0"/>
+      <Layer ZLYR="200" LL="0.0853" DUL="0.1744" SAT="0.3962" SHF="0.09" SWCN="2.4938" BD="1.60" OC="0.12" Clay="2" Silt="5" Stones="0" TotN="0.0105" pH="8.0" CaCo="27"/>
+    </Soil>
+    <Soil SoilID="186092" SlDesc="Mollic Endoaquepts" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.17" CN2="83.0" PondMax="20">
+      <Layer ZLYR="23" LL="0.1509" DUL="0.2963" SAT="0.3962" SHF="1.00" SWCN="0.1754" BD="1.60" OC="2.73" Clay="22" Silt="33" Stones="0" TotN="0.2350" pH="6.9" CaCo="0"/>
+      <Layer ZLYR="30" LL="0.1646" DUL="0.2990" SAT="0.3358" SHF="1.00" SWCN="0.0234" BD="1.76" OC="0.52" Clay="27" Silt="31" Stones="0" TotN="0.0450" pH="7.3" CaCo="0"/>
+      <Layer ZLYR="77" LL="0.1646" DUL="0.2990" SAT="0.3358" SHF="0.55" SWCN="0.0234" BD="1.76" OC="0.52" Clay="27" Silt="31" Stones="0" TotN="0.0450" pH="7.3" CaCo="0"/>
+      <Layer ZLYR="200" LL="0.1345" DUL="0.2677" SAT="0.3019" SHF="0.16" SWCN="0.0251" BD="1.85" OC="0.29" Clay="22" Silt="36" Stones="0" TotN="0.0250" pH="7.9" CaCo="16"/>
+    </Soil>
+  </Soils>
+</SDB>
