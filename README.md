@@ -1,156 +1,225 @@
 # vrn-cornbelt
 
-Data and code associated with:
+Data and code associated with the manuscript:
 
 **Plants as sensors: A scalable subfield nitrogen management reduces fertilizer use without a yield penalty across the US Corn Belt**
 
+## Overview
 
-## Software
+This repository contains the de-identified datasets and analysis scripts used to reproduce the figures, statistical analyses, and supplementary materials associated with the manuscript.
 
-R analyses were conducted using:
+The repository includes:
+
+- De-identified datasets used in manuscript analyses
+- Python scripts used to generate manuscript figures
+- R scripts used to perform statistical analyses
+- SALUS configuration files used to generate economic optimum nitrogen rate (EONR) recommendations
+
+## Repository Structure
+
+```text
+vrn-cornbelt/
+├── code/
+│   ├── Yield_Hierarchy.py
+│   ├── Historical_NUE.py
+│   ├── Test_Box_Figure.py
+│   ├── VRN_N_Savings.py
+│   └── LMM.R
+│
+├── data/
+│   └── Source_Data.xlsx
+│
+├── figures/
+│   └── Generated manuscript figures
+│
+├── salus/
+│   └── SALUS model configuration files
+│
+└── README.md
+```
+
+## Software Requirements
+
+### R
+
+Statistical analyses were conducted using:
 
 - R 4.5.2
 - lmerTest 3.1-3
 - emmeans 2.0.1
 - performance 0.16.0
+- tidyverse
 
-Python figure-generation scripts were developed using:
+### Python
+
+Figure-generation scripts were developed using:
 
 - Python 3.x
 - pandas
 - matplotlib
 - seaborn
+- openpyxl
 
-## Reproducing the manuscript
+## Reproducing the Manuscript
 
-1. Download or clone this repository.
-2. Place `Source_Data.xlsx` in the `data/` directory.
-3. Run the Python scripts in `code/` to generate manuscript figures.
-4. Run `LMM.R` to reproduce the statistical analyses and supplementary tables.
+### 1. Clone the repository
 
+```bash
+git clone https://github.com/Basso-Lab-MSU/vrn-cornbelt.git
+cd vrn-cornbelt
+```
 
-## Repository contents
+### 2. Add the source data
 
-### data
+Place `Source_Data.xlsx` in the `data/` directory.
 
-`Source_Data.xlsx`
+### 3. Generate manuscript figures
 
-Contains the de-identified data used to reproduce the figures and tables presented in the manuscript.
+Run the Python scripts in the `code/` directory.
 
+### 4. Reproduce statistical analyses
 
-#### Sheet descriptions
+Run `LMM.R` to reproduce the linear mixed-effects model analyses, supplementary figures, and supplementary tables.
 
-**Yield_Hierarchy**
-- Used for Fig. 2 and Supplementary Fig. 1
+## Data Description
 
-**Historical_NUE**
-- Used for Supplementary Figs. 2–3
+### Source_Data.xlsx
 
-**Test_Box_Data**
-- Used for Fig. 3, Supplementary Fig. 4, and Supplementary Fig. 12
-- Used for LMM analysis
+`Source_Data.xlsx` contains the de-identified datasets used to reproduce the analyses and figures presented in the manuscript.
 
-**VRN_Savings**
-- Used for Fig. 4
+#### Sheet Descriptions
 
+##### Yield_Hierarchy
 
-## code
+Used for:
 
-### Figure generation
+- Figure 2
+- Supplementary Figure 1
 
-Scripts used to generate the main manuscript figures.
+##### Historical_NUE
 
-- `Yield_Hierarchy.py`
+Used for:
 
-	Generates:
+- Supplementary Figure 2
+- Supplementary Figure 3
+- Supplementary Figure 8
 
-	- Fig2a.png
-	- Fig2b.png
-	- Fig2c.png
-	- Supp_Fig1.png
+##### Test_Box
 
-	Input:
-	- `Source_Data.xlsx`
-		- Sheet: `Yield_Hierarchy`
-	
-- `Historical_NUE.py`
+Used for:
 
-	Generates:
+- Figure 3
+- Supplementary Figure 4
+- Supplementary Figure 12
+- Linear mixed-effects model analyses
 
-	- Supp_Fig2(a,b,c).png
-	- Supp_Fig3(a,b,c).png
-	- Supp_Fig8(a,b,c).png
+##### VRN_Savings
 
-	Input:
-	- `Source_Data.xlsx`
-		- Sheet: `Historical_NUE`
+Used for:
 
-	
-- `Test_Box_Figure.py`
+- Figure 4
 
-	Generates:
+## Figure Generation Scripts
 
-	- Fig3.png
-	- Supp_Fig4.png
-	- Supp_Fig12a.png
-	- Supp_Fig12b.png
-	- Supp_Table13.csv
+### Yield_Hierarchy.py
 
-	Input:
-	- `Source_Data.xlsx`
-		- Sheet: `Test_Box`
+**Input**
 
+- `Source_Data.xlsx`
+  - Sheet: `Yield_Hierarchy`
 
-- `VRN_N_Savings.py`
+**Outputs**
 
-	Generates:
+- Figure 2a
+- Figure 2b
+- Figure 2c
+- Supplementary Figure 1
 
-	- Fig4.png
+### Historical_NUE.py
 
-	Input:
-	- `Source_Data.xlsx`
-		- Sheet: `N_Savings`
-		
-	
-### Statistical analysis
+**Input**
 
-Scripts used for linear mixed-effects model analyses reported in the manuscript.
+- `Source_Data.xlsx`
+  - Sheet: `Historical_NUE`
 
-- `LMM.R`
+**Outputs**
 
-	Generates:
+- Supplementary Figure 2
+- Supplementary Figure 3
+- Supplementary Figure 8
 
-	- Supplementary Figures 5-7 and Supplementary Talbes 2-10
+### Test_Box_Figure.py
 
-	Input:
-	- `Source_Data.xlsx`
-		- Sheet: `Test_Box`
+**Input**
 
-Packages include:
+- `Source_Data.xlsx`
+  - Sheet: `Test_Box`
+
+**Outputs**
+
+- Figure 3
+- Supplementary Figure 4
+- Supplementary Figure 12a
+- Supplementary Figure 12b
+- Supplementary Table 13
+
+### VRN_N_Savings.py
+
+**Input**
+
+- `Source_Data.xlsx`
+  - Sheet: `VRN_Savings`
+
+**Outputs**
+
+- Figure 4
+
+## Statistical Analyses
+
+### LMM.R
+
+Linear mixed-effects model analyses were conducted using the `lmerTest` package.
+
+**Input**
+
+- `Source_Data.xlsx`
+  - Sheet: `Test_Box`
+
+**Outputs**
+
+- Supplementary Figures 5–7
+- Supplementary Tables 2–10
+
+**Packages**
+
 - lmerTest
 - emmeans
 - performance
 - tidyverse
 
+## SALUS Model Configuration Files
 
-## salus
+The `salus/` directory contains example SALUS configuration files used to generate economic optimum nitrogen rate (EONR) recommendations.
 
-SALUS configuration files used to generate economic optimum nitrogen rate (EONR) recommendations.
+Configuration files may include:
 
-Configuration files include:
-- weather inputs
-- management settings
-- soil input files
-- simulation parameter files
+- Weather inputs
+- Soil input files
+- Management files
+- Crop parameter files
+- Simulation control files (experiment file)
 
+## Data Availability
 
-## Data availability
+The datasets included in this repository are de-identified summary datasets used to reproduce the analyses presented in the manuscript while protecting producer privacy.
 
-Raw field-level yield-monitor observations, field boundaries, geographic coordinates, and farmer-identifying information are not publicly available because of commercial-confidentiality agreements with participating producers.
+Public identifiers (`PublicFarmerID` and `PublicFieldID`) are anonymized identifiers and do not correspond to producer identities, field locations, or farm records.
 
-The datasets provided in this repository are de-identified summary datasets used to reproduce the analyses presented in the manuscript.
+## Citation
+
+If you use the data or code contained in this repository, please cite the paper.
 
 
 ## Correspondence
 
-Questions regarding data access should be directed to the corresponding author.
+Questions regarding data access, repository contents, or reproducibility should be directed to the corresponding author.
