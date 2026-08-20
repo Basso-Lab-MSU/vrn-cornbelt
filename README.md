@@ -26,7 +26,7 @@ Python figure-generation scripts were developed using:
 1. Download or clone this repository.
 2. Place `Source_Data.xlsx` in the `data/` directory.
 3. Run the Python scripts in `code/` to generate manuscript figures.
-4. Run `LMM_analysis.R` to reproduce the statistical analyses and supplementary tables.
+4. Run `LMM.R` to reproduce the statistical analyses and supplementary tables.
 
 
 ## Repository contents
@@ -37,27 +37,22 @@ Python figure-generation scripts were developed using:
 
 Contains the de-identified data used to reproduce the figures and tables presented in the manuscript.
 
+
 #### Sheet descriptions
 
 **Yield_Hierarchy**
 - Used for Fig. 2 and Supplementary Fig. 1
-- Variables include year, state, yield stability zone (YSZ), and measured corn yield
 
 **Historical_NUE**
 - Used for Supplementary Figs. 2–3
-- Variables include year, YSZ, nitrogen application rate, and nitrogen use efficiency (NUE)
 
 **Test_Box_Data**
 - Used for Fig. 3, Supplementary Fig. 4, and Supplementary Fig. 12
-- Variables include field-year identifier, YSZ, N-rate treatment, yield, and NUE
+- Used for LMM analysis
 
 **VRN_Savings**
 - Used for Fig. 4
-- Variables include field-year identifier, YSZ, business-as-usual (BAU) N rate, VRN N rate, and N savings
 
-**LMM_Results**
-- Used for Supplementary Tables 2–10
-- Contains model outputs, estimated marginal means, slope estimates, and pairwise comparisons from the linear mixed-effects analyses
 
 ## code
 
@@ -75,27 +70,36 @@ Scripts used to generate the main manuscript figures.
 	- Supp_Fig1.png
 
 	Input:
-	- Source_Data.xlsx
+	- `Source_Data.xlsx`
+		- Sheet: `Yield_Hierarchy`
+	
+- `Historical_NUE.py`
 
-	Output:
-	- PNG figures
+	Generates:
+
+	- Supp_Fig2(a,b,c).png
+	- Supp_Fig3(a,b,c).png
+	- Supp_Fig8(a,b,c).png
+
+	Input:
+	- `Source_Data.xlsx`
+		- Sheet: `Historical_NUE`
+
 	
 - `Test_Box_Figure.py`
 
 	Generates:
 
 	- Fig3.png
+	- Supp_Fig4.png
 	- Supp_Fig12a.png
 	- Supp_Fig12b.png
 	- Supp_Table13.csv
 
 	Input:
 	- `Source_Data.xlsx`
-	- Sheet: `Test_Box`
+		- Sheet: `Test_Box`
 
-	Output:
-	- PNG figures
-	- CSV file
 
 - `VRN_N_Savings.py`
 
@@ -104,22 +108,30 @@ Scripts used to generate the main manuscript figures.
 	- Fig4.png
 
 	Input:
-	- Source_Data.xlsx
-
-	Output:
-	- PNG figures
+	- `Source_Data.xlsx`
+		- Sheet: `N_Savings`
+		
 	
 ### Statistical analysis
 
 Scripts used for linear mixed-effects model analyses reported in the manuscript.
 
-- `LMM_analysis.R`
+- `LMM.R`
+
+	Generates:
+
+	- Supplementary Figures 5-7 and Supplementary Talbes 2-10
+
+	Input:
+	- `Source_Data.xlsx`
+		- Sheet: `Test_Box`
 
 Packages include:
 - lmerTest
 - emmeans
 - performance
 - tidyverse
+
 
 ## salus
 
@@ -131,11 +143,13 @@ Configuration files include:
 - soil input files
 - simulation parameter files
 
+
 ## Data availability
 
 Raw field-level yield-monitor observations, field boundaries, geographic coordinates, and farmer-identifying information are not publicly available because of commercial-confidentiality agreements with participating producers.
 
 The datasets provided in this repository are de-identified summary datasets used to reproduce the analyses presented in the manuscript.
+
 
 ## Correspondence
 

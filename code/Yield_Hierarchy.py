@@ -82,8 +82,7 @@ def catplot(out_image, df_tmp, xvar, yvar,
         default_arg["hue"] = legend_col
     if subplot_col:
         default_arg["col"] = subplot_col
-        default_arg["col"] = subplot_col
-        default_arg["col_wrap"] = 1
+        # default_arg["col_wrap"] = 1
 
     # Loop through the kwargs and replace any default parameters.
     for var in kwargs:
@@ -198,6 +197,7 @@ def catplot(out_image, df_tmp, xvar, yvar,
 
 if __name__ == '__main__':
 
+
     #############
     sns.set_theme(style="white")  # white background, minimal look
     sns.set_context("talk",  # larger than "paper"; good for journal figs
@@ -248,16 +248,16 @@ if __name__ == '__main__':
     # Fig. 2 and Supplementary Fig. 1
     # De-identified data used for manuscript figures
     df = pd.read_excel(DATA_FILE, sheet_name="Yield_Hierarchy")
-    
+
     # Colorblind-friendly palette used throughout manuscript
-    ysz_colors = [
-        "#fbb4b9",
-        "#f768a1",
-        "#c51b8a",
-        "#F0E442",
-        "#33a02c",
-        "#0072b2",
-    ]
+    ysz_colors = {
+        "Unstable Depression": "#fbb4b9",
+        "Unstable Slope": "#f768a1",
+        "Unstable Hilltop": "#c51b8a",
+        "Low & Stable": "#F0E442",
+        "Medium & Stable": "#33a02c",
+        "High & Stable": "#0072b2",
+    }
 
     ###############################################################################
     # Figure 2a
@@ -265,16 +265,24 @@ if __name__ == '__main__':
     ###############################################################################    
     out_image = os.path.join(OUT_DIR, "Yield_Hierarchy_Fig2a.png")
     df_stable = df.loc[df["Stability Zone"].isin(["Low & Stable", "Medium & Stable", "High & Stable"]), :].copy()
-    stable_colors = ysz_colors[-3:]
+    stable_colors = ysz_colors 
     xvar = "Year"
     yvar = "Yield_Mg"
     xlabel = "Year"
     ylabel = "Yield (Mg ha$^{-1}$)"
     df_count = df_stable.drop_duplicates(subset=["PublicFieldID", xvar]).groupby(xvar, as_index=False)["PublicFieldID"].count()
+
+
     catplot(
-        out_image, df_stable, xvar, yvar, xlabel, ylabel, subplot_col=None, legend_col='Stability Zone', lgd_title="Stability Zone",
-        color_list=stable_colors, figsize=2.2, subplot_title=None, rotate=90, legend_inside="upper left", kind="box", showfliers=False,
-        linewidth=0.6, legend=True, label_counts=df_count, legend_coord=(0.05, 1.12), # boxprops=dict(color="gray") # linewidth=0.1,
+        out_image, df_stable, xvar, yvar, xlabel, ylabel, 
+        subplot_col=None, 
+        legend_col='Stability Zone', lgd_title="Stability Zone",
+        color_list=stable_colors, 
+        figsize=2.2, subplot_title=None, 
+        rotate=90, legend_inside="upper left", kind="box", 
+        showfliers=False,
+        linewidth=0.6, legend=True, 
+        label_counts=df_count, legend_coord=(0.05, 1.12)
     )
 
     ###############################################################################
@@ -283,7 +291,7 @@ if __name__ == '__main__':
     ###############################################################################
     out_image = os.path.join(OUT_DIR, "Yield_Hierarchy_Fig2b.png")
     df_unstable = df.loc[df["Stability Zone"].str.contains("Unstable"), :].copy()
-    unstable_colors = ysz_colors[0:3]
+    unstable_colors = ysz_colors 
     xvar = "Year"
     yvar = "Yield_Mg"
     xlabel = "Year"
@@ -294,8 +302,8 @@ if __name__ == '__main__':
         lgd_title="Stability Zone",
         color_list=unstable_colors, figsize=2.2, subplot_title=None, rotate=90, legend_inside="upper left", kind="box",
         showfliers=False,
-        linewidth=0.6, legend=True, label_counts=df_count, legend_coord=(0.05, 1.12),
-        # boxprops=dict(color="gray") # linewidth=0.1,
+        linewidth=0.6,
+        label_counts=df_count, legend_coord=(0.05, 1.12),
     )
 
     ###############################################################################
@@ -309,9 +317,8 @@ if __name__ == '__main__':
     xlabel = "Stability Zone"
     ylabel = "Yield (Mg ha$^{-1}$)"
     catplot(
-        out_image, df, xvar, yvar, xlabel, ylabel, subplot_col=None, legend_col=None, lgd_title=None,
+        out_image, df, xvar, yvar, xlabel, ylabel, subplot_col=None, legend_col="Stability Zone", lgd_title=None,
         color_list=ysz_colors, label_counts=df_count, lower_legend_flag=False, figsize=2.2, rotate=None, kind="box", showfliers=False,
-        # order=["Unstable\nDepression", "Unstable\nSlope", "Unstable\nHilltop", "Low\n& Stable", "Medium\n& Stable", "High\n& Stable"]
         order=["Unstable Depression", "Unstable Slope", "Unstable Hilltop", "Low & Stable", "Medium & Stable", "High & Stable"]
     )
 

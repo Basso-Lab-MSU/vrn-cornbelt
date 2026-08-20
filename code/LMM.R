@@ -1,17 +1,17 @@
-"""
-Generate LMM and associated Supplementary Figures and Tables for:
-
-Plants as sensors: A scalable subfield nitrogen management reduces fertilizer use
-without a yield penalty across the US Corn Belt.
-
-Inputs:
-    Source_Data.xlsx
-    Sheet: Test_Box
-
-Outputs:
-    Supplementary Figures 5-7
-    Supplementary Tables 2-10
-"""
+###
+# Generate LMM and associated Supplementary Figures and Tables for:
+# 
+# Plants as sensors: A scalable subfield nitrogen management reduces fertilizer use
+# without a yield penalty across the US Corn Belt.
+# 
+# Inputs:
+#     Source_Data.xlsx
+#     Sheet: Test_Box
+# 
+# Outputs:
+#     Supplementary Figures 5-7
+#     Supplementary Tables 2-10
+###
 
 # Install and load packages
 library(dplyr)
@@ -24,11 +24,13 @@ library(readxl)
 
 ###########
 # Repository directories
-# Requires repository to be opened as an R project
-library(here)
+library(rstudioapi)
 
-DATA_FILE <- here("data", "Source_Data.xlsx")
-OUT_DIR   <- here("figures")
+SCRIPT_DIR <- dirname(getSourceEditorContext()$path)
+REPO_DIR <- dirname(SCRIPT_DIR)
+
+DATA_FILE <- file.path(REPO_DIR, "data", "Source_Data.xlsx")
+OUT_DIR <- file.path(REPO_DIR, "figures")
 
 # Create output directory if needed
 if (!dir.exists(OUT_DIR)) {
@@ -48,10 +50,23 @@ data <- read_excel(DATA_FILE, sheet = "Test_Box")
 # LS    = Low-Stable
 # MS    = Medium-Stable
 # HS    = High-Stable
+data$YSZ <- dplyr::recode(
+  data$`Stability Zone`,
+  "Unstable Depression" = "UNDEP",
+  "Unstable Slope"      = "UNOTH",
+  "Unstable Hilltop"    = "UNHIL",
+  "Low & Stable"        = "LS",
+  "Medium & Stable"     = "MS",
+  "High & Stable"       = "HS"
+)
+
 data$YSZ <- factor(
   data$YSZ,
   levels = c("UNDEP", "UNOTH", "UNHIL", "LS", "MS", "HS")
 )
+
+data$PublicFarmerID <- factor(data$PublicFarmerID)
+data$PublicFieldID <- factor(data$PublicFieldID)
 
 # Supplementary Fig. 5
 # Assess distributional assumptions for the response variable
@@ -73,16 +88,16 @@ dev.off()
 
 # Base Model
 model1 <- lmer(yield_kg ~ YSZ * N_kg_total_centered +
-                 (1 | Field_unique:Year),
+                 (1 | PublicFieldID:Year),
                # control = lmerControl(optimizer = "bobyqa"), 
                REML = TRUE,
                data = data)
 
 # Crossed random intercepts for Field and Year
 model2 <- lmer(yield_kg ~ YSZ * N_kg_total_centered +
-                  (1 | Field_unique)
+                  (1 | PublicFieldID)
                 + (1 | Year)
-                + (1 | Field_unique:Year),
+                + (1 | PublicFieldID:Year),
                # control = lmerControl(optimizer = "bobyqa"), 
                REML = TRUE,
                data = data)
@@ -90,10 +105,10 @@ model2 <- lmer(yield_kg ~ YSZ * N_kg_total_centered +
 
 # Crossed random intercepts for Farmer, Field, and Year
 model3 <- lmer(yield_kg ~ YSZ * N_kg_total_centered +
-                  (1 | Farmer)
-                + (1 | Field_unique)
+                  (1 | PublicFarmerID)
+                + (1 | PublicFieldID)
                 + (1 | Year)
-                + (1 | Field_unique:Year),
+                + (1 | PublicFieldID:Year),
                 # control = lmerControl(optimizer = "bobyqa"), 
                 REML = TRUE,
                 data = data)
@@ -101,10 +116,10 @@ model3 <- lmer(yield_kg ~ YSZ * N_kg_total_centered +
 # Crossed random intercepts for State, Farmer, Field, and Year
 model4 <- lmer(yield_kg ~ YSZ * N_kg_total_centered +
                   (1 | State)
-                + (1 | Farmer)
-                + (1 | Field_unique)
+                + (1 | PublicFarmerID)
+                + (1 | PublicFieldID)
                 + (1 | Year)
-                + (1 | Field_unique:Year),
+                + (1 | PublicFieldID:Year),
                 # control = lmerControl(optimizer = "bobyqa"), 
                 REML = TRUE,
                 data = data)
@@ -209,7 +224,7 @@ data_st <- data %>%
   filter(YSZ %in% stable_levels) %>%
   mutate(
     YSZ = factor(YSZ, levels = stable_levels),
-    FieldYear = paste(Field_unique, Year, sep=":")
+    FieldYear = paste(PublicFieldID, Year, sep=":")
   )
 
 ####
@@ -235,7 +250,7 @@ data_ct <- data_st %>%
 # --- LMM for inference at the common top (N_commonTop0 = 0)
 model_st_top <- lmer(
   yield_kg ~ YSZ * N_commonTop0 +
-    (1 | Farmer) + (1 | Field_unique) + (1 | Year) + (1 | Field_unique:Year),
+    (1 | PublicFarmerID) + (1 | PublicFieldID) + (1 | Year) + (1 | PublicFieldID:Year),
   REML = TRUE, data = data_ct
 )
 
@@ -274,7 +289,7 @@ pairs(emm_top, adjust = "tukey")
 # Tukey-adjusted group differences.
 model_st_inc <- lmer(
   yield_kg ~ YSZ * N_kg_total_centered +
-    (1 | Farmer) + (1 | Field_unique) + (1 | Year) + (1 | Field_unique:Year),
+    (1 | PublicFarmerID) + (1 | PublicFieldID) + (1 | Year) + (1 | PublicFieldID:Year),
   REML = TRUE, data = data_st
 )
 

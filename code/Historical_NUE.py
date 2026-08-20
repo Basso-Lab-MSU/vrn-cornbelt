@@ -46,9 +46,9 @@ def assign_ysz(df):
     ]
     new_stability_list = []
     for stab in stability_list:
-        if stab in df["YSZ"].unique():
+        if stab in df["Stability Zone"].unique():
             new_stability_list.append(stab)
-    df["YSZ"] = pd.Categorical(df["YSZ"], new_stability_list, ordered=True)
+    df["Stability Zone"] = pd.Categorical(df["Stability Zone"], new_stability_list, ordered=True)
     return(df)
 
 
@@ -75,7 +75,7 @@ def add_counts_below_xticks(ax, df_counts, xvar,
 def catplot(out_image, df_tmp, xvar, yvar,
             xlabel=None, ylabel=None, subplot_col=None,
             legend_col=None, lgd_title=None,
-            color_list=None, figsize=None, subplot_title=None,
+            ysz_colors=None, figsize=None, subplot_title=None,
             rotate=None, remove_suptitle_colname=False, legend_inside=False,
             label_counts=None, legend_coord=None, **kwargs):
 
@@ -85,7 +85,7 @@ def catplot(out_image, df_tmp, xvar, yvar,
     default_arg = {
         "legend": "full",
         "kind": "box",
-        "palette": color_list,
+        "palette": ysz_colors,
     }
     if figsize:
         default_arg["aspect"] = figsize  # ratio of width to height
@@ -176,7 +176,7 @@ def catplot(out_image, df_tmp, xvar, yvar,
             color = "black"
             rotate = 0
             add_counts_below_xticks(myplot.axes[0, 0], label_counts,
-                                    xvar=xvar, count_col="Field",
+                                    xvar=xvar, count_col="PublicFieldID",
                                     y_offset=y_offset, x_offset=x_offset,
                                     fontsize=fontsize, color=color, rotate=rotate
                                     )
@@ -194,7 +194,7 @@ def catplot(out_image, df_tmp, xvar, yvar,
                 color = "black"
                 rotate = rotate
             add_counts_below_xticks(myplot.axes[0,0], label_counts,
-                                    xvar=xvar, count_col="Field",
+                                    xvar=xvar, count_col="PublicFieldID",
                                     y_offset=y_offset, x_offset=x_offset,
                                     fontsize=fontsize, color=color, rotate=rotate
                                     )
@@ -263,7 +263,7 @@ if __name__ == "__main__":
 
     # Dictionary for y-axis labels.
     var_dict = {
-        "yield": "Yield (Mg ha$^{-1}$)",
+        "Yield_Mg": "Yield (Mg ha$^{-1}$)",
         'nue_grain': 'NUE',
     }
 
@@ -280,34 +280,24 @@ if __name__ == "__main__":
         sheet_name="Historical_NUE"
     )
 
-    var_list = [
-        "nue_grain",
-        "yield"
-    ]
-
-
-    df["YSZ"] = df["gridcode"].replace(
-        {1:"Low & Stable", 3:"Medium & Stable", 5:"High & Stable",
-            10:"Unstable Depression", 20: "Unstable Slope", 30: "Unstable Hilltop",
-            })
 
     ###############################################################################
     # County representation by year
     #################################################################
-    outfile = os.path.join(outdir, "county_counts.png")
+    outfile = os.path.join(OUT_DIR, "Supp_Fig8b.png")
     df["County, State"] = df["County"] + ", " + df["State"]
     df.sort_values(["County, State"], inplace=True)
-    color_list = colorblind_distinct_colors(df["County, State"].nunique())
+    ysz_colors = colorblind_distinct_colors(df["County, State"].nunique())
     df_counts = df.drop_duplicates(subset=["State", "PublicFieldID", "Year"]).groupby(["Year", "County, State"])["PublicFieldID"].count().unstack(fill_value=0)
     ax = df_counts.plot(
         kind="bar",
         stacked=True,
         figsize=(10, 6),
-        color=color_list
+        color=ysz_colors
     )
     ax.legend(
         title="County, State",
-        bbox_to_anchor=(1.02, 1),   # x >1 moves it outside right
+        bbox_to_anchor=(1.02, 1),   
         loc="upper left",
     )
 
@@ -320,7 +310,7 @@ if __name__ == "__main__":
     ###############################################################################
     # Distribution of uniform N rates
     ###############################################################################
-    outfile = os.path.join(outdir, "distribution_uniform_N_rates_colored_by_state.png")
+    outfile = os.path.join(OUT_DIR, "Supp_Fig8c.png")
     df_fieldyear_rates = df.drop_duplicates(subset=["State", "PublicFieldID", "Year"])
     df_fieldyear_rates["TAN_kgha"] = df_fieldyear_rates["TAN_lbac"] * 1.121
 
@@ -337,95 +327,133 @@ if __name__ == "__main__":
     plt.close()
 
 
-    # Set the stability zone colors in order.
-    ysz_colors = ["#fbb4b9", "#f768a1", "#c51b8a", "#F0E442", "#33a02c", "#0072b2"]
+    # Colorblind-friendly palette used throughout manuscript
+    ysz_colors = {
+        "Unstable Depression": "#fbb4b9",
+        "Unstable Slope": "#f768a1",
+        "Unstable Hilltop": "#c51b8a",
+        "Low & Stable": "#F0E442",
+        "Medium & Stable": "#33a02c",
+        "High & Stable": "#0072b2",
+    }
 
-    ####
-    # HS, MS, LS ONLY
-    df_stable = df.loc[df["gridcode"].isin([1, 3, 5]), :].copy()
-    df_stable = assign_ysz(df_stable)
+    
+    df_stable = df.loc[df["Stability Zone"].isin(["Low & Stable", "Medium & Stable", "High & Stable"]), :].copy()
+    df_unstable = df.loc[df["Stability Zone"].str.contains("Unstable"), :].copy()
 
-    # Unstable ONLY.
-    df_unstable = df.loc[df["gridcode"].isin([10, 20, 30]), :].copy()
-    df_unstable = assign_ysz(df_unstable)
+    ###############################################################################
+    # Annual NUE and Yield distributions for stable zones
+    # Supp Fig 2a (NUE) and Supp Fig 3a (Yield)
+    ###############################################################################
+    legend_var = "Stability Zone"
+    legend_title = "Yield Stability Zone"
+    xvar = 'Year'
+    xlabel = "Year"
+    zero_line = False
+    ymin = None
+    df_stable.sort_values(by=["Year"], ascending=[True], inplace=True)
+    df_count = df_stable.drop_duplicates(subset=["State", "PublicFieldID", xvar]).groupby(xvar, as_index=False)["PublicFieldID"].count()
+    legend_loc = "upper left"
 
-    for var in var_list:
+    outfile = os.path.join(OUT_DIR, "Supp_Fig2a.png")
+    yvar = "nue_grain"
+    ylabel = var_dict[yvar]
+    catplot(outfile, df_stable, xvar, yvar, xlabel, ylabel,
+                    subplot_col=None,
+                    legend_col=legend_var, lgd_title="Stability Zone",
+                    ysz_colors=ysz_colors, figsize=2.2, subplot_title=None, rotate=90,
+                    legend_inside="upper left",
+                    kind="box", showfliers=False,
+                    linewidth=0.6, legend=True,
+                    label_counts=df_count,
+                    legend_coord=(0.05, 1.01),
+                    hue_order=["Low & Stable", "Medium & Stable", "High & Stable"]
+    )
 
-        ###############################################################################
-        # Annual NUE and Yield distributions for stable zones
-        # Supp Fig 2a (NUE) and Supp Fig 3a (Yield)
-        ###############################################################################
-        outfile = os.path.join(outdir, "Uniform_.png")
-        legend_var = "YSZ"
-        legend_title = "Yield Stability Zone"
-        yvar = "MEAN"
-        ylabel = var_dict[var]
-        xvar = 'Year'
-        xlabel = "Year"
-        if var == 'nss':
-            zero_line = True
-        else:
-            zero_line = False
-        ymin = None
-        df_tmp.sort_values(by=["Year"], ascending=[True], inplace=True)
-        df_count = df_tmp.drop_duplicates(subset=["State", "PublicFieldID", xvar]).groupby(xvar, as_index=False)["PublicFieldID"].count()
+    outfile = os.path.join(OUT_DIR, "Supp_Fig3a.png")
+    yvar = "Yield_Mg"
+    ylabel = var_dict[yvar]
+    catplot(outfile, df_stable, xvar, yvar, xlabel, ylabel,
+                    subplot_col=None,
+                    legend_col=legend_var, lgd_title="Stability Zone",
+                    ysz_colors=ysz_colors, figsize=2.2, subplot_title=None, rotate=90,
+                    legend_inside="upper left",
+                    kind="box", showfliers=False,
+                    linewidth=0.6, legend=True,
+                    label_counts=df_count,
+                    legend_coord=(0.05, 1.01),
+                    hue_order=["Low & Stable", "Medium & Stable", "High & Stable"]
 
-        legend_loc = "upper left"
-        catplot(outfile, df_tmp, xvar, yvar, xlabel, ylabel,
-                       subplot_col=None,
-                       legend_col=legend_var, lgd_title="Stability Zone",
-                       color_list=color_list_tmp, figsize=2.2, subplot_title=None, rotate=90,
-                       legend_inside="upper left",
-                       kind="box", showfliers=False,
-                       linewidth=0.6, legend=True,
-                       label_counts=df_count,
-                       legend_coord=(0.05, 1.01)
-        )
+    )
 
-        ###############################################################################
-        # Annual NUE and Yield distributions for unstable zones
-        # Supp Fig 2b (NUE) and Supp Fig 3b (Yield)
-        ################################################################################
-        outfile = os.path.join(outdir, "NUE_distributions_Supp.png")
-        legend_var = "YSZ"
-        legend_title = "Yield Stability Zone"
-        yvar = "MEAN"
-        ylabel = var_dict[var]
-        xvar = 'Year'
-        xlabel = "Year"
-        if var == 'nss':
-            zero_line = True
-        else:
-            zero_line = False
-        ymin = None
-        df_tmp.sort_values(by=["Year"], ascending=[True], inplace=True)
-        df_count = df_tmp.drop_duplicates(subset=["State", "PublicFieldID", xvar]).groupby(xvar, as_index=False)["PublicFieldID"].count()
+    ###############################################################################
+    # Annual NUE and Yield distributions for unstable zones
+    # Supp Fig 2b (NUE) and Supp Fig 3b (Yield)
+    ################################################################################
+    legend_var = "Stability Zone"
+    legend_title = "Yield Stability Zone"
+    xvar = 'Year'
+    xlabel = "Year"
+    zero_line = False
+    ymin = None
+    df_unstable.sort_values(by=["Year"], ascending=[True], inplace=True)
+    df_count = df_unstable.drop_duplicates(subset=["State", "PublicFieldID", xvar]).groupby(xvar, as_index=False)["PublicFieldID"].count()
+    legend_loc = "upper left"
 
-        legend_loc = "upper left"
-        catplot(outfile, df_tmp, xvar, yvar, xlabel, ylabel,
-                subplot_col=None,
-                legend_col=legend_var, lgd_title="Stability Zone",
-                color_list=color_list_tmp, figsize=2.2, subplot_title=None, rotate=90,
-                legend_inside="upper left",
-                kind="box", showfliers=False,
-                linewidth=0.6, legend=True,
-                label_counts=df_count,
-                legend_coord=(0.05, 1.01)
-                )
 
-        ###############################################################################
-        # NUE and Yield distributions for all stability zones
-        # Supp Fig 2c (NUE) and Supp Fig 3c (Yield).
-        ################################################################################
-        xvar = "YSZ"
-        yvar = "MEAN"
-        xlabel = "Stability Zone"
-        ylabel = var_dict[var]
+    outfile = os.path.join(OUT_DIR, "Supp_Fig2b.png")
+    yvar = "nue_grain"
+    ylabel = var_dict[yvar]
+    catplot(outfile, df_unstable, xvar, yvar, xlabel, ylabel,
+            subplot_col=None,
+            legend_col=legend_var, lgd_title="Stability Zone",
+            ysz_colors=ysz_colors, figsize=2.2, subplot_title=None, rotate=90,
+            legend_inside="upper left",
+            kind="box", showfliers=False,
+            linewidth=0.6, legend=True,
+            label_counts=df_count,
+            legend_coord=(0.05, 1.01),
+            hue_order=["Unstable Depression", "Unstable Slope", "Unstable Hilltop"]
 
-        out_image = os.path.join(outdir, "boxplot_allcombined_" + var + ".png")
-        df_count = df.drop_duplicates(subset=["State", "PublicFieldID", "YSZ", "Year"]).groupby("YSZ", as_index=False)["PublicFieldID"].count()
-        catplot(
-            out_image, df, xvar, yvar, xlabel, ylabel, subplot_col=None, legend_col=None, lgd_title=None,
-            color_list=ysz_colors, label_counts=df_count, figsize=2.2, rotate=None, kind="box", showfliers=False,
-            order=["Unstable Depression", "Unstable Slope", "Unstable Hilltop", "Low & Stable", "Medium & Stable", "High & Stable"]
-        )
+            )
+
+    outfile = os.path.join(OUT_DIR, "Supp_Fig3b.png")
+    yvar = "Yield_Mg"
+    ylabel = var_dict[yvar]
+    catplot(outfile, df_unstable, xvar, yvar, xlabel, ylabel,
+            subplot_col=None,
+            legend_col=legend_var, lgd_title="Stability Zone",
+            ysz_colors=ysz_colors, figsize=2.2, subplot_title=None, rotate=90,
+            legend_inside="upper left",
+            kind="box", showfliers=False,
+            linewidth=0.6, legend=True,
+            label_counts=df_count,
+            legend_coord=(0.05, 1.01),
+            hue_order=["Unstable Depression", "Unstable Slope", "Unstable Hilltop"]
+            )
+
+    ###############################################################################
+    # NUE and Yield distributions for all stability zones
+    # Supp Fig 2c (NUE) and Supp Fig 3c (Yield).
+    ################################################################################
+    xvar = "Stability Zone"
+    xlabel = "Stability Zone"
+    df_count = df.drop_duplicates(subset=["State", "PublicFieldID", "Stability Zone", "Year"]).groupby("Stability Zone", as_index=False)["PublicFieldID"].count()
+
+    yvar = "nue_grain"
+    ylabel = var_dict[yvar]
+    out_image = os.path.join(OUT_DIR, "Supp_Fig2c.png")
+    catplot(
+        out_image, df, xvar, yvar, xlabel, ylabel, subplot_col=None, legend_col=None, lgd_title=None,
+        ysz_colors=ysz_colors, label_counts=df_count, figsize=2.2, rotate=None, kind="box", showfliers=False,
+        order=["Unstable Depression", "Unstable Slope", "Unstable Hilltop", "Low & Stable", "Medium & Stable", "High & Stable"]
+    )
+
+    yvar = "Yield_Mg"
+    ylabel = var_dict[yvar]
+    out_image = os.path.join(OUT_DIR, "Supp_Fig3c.png")
+    catplot(
+        out_image, df, xvar, yvar, xlabel, ylabel, subplot_col=None, legend_col=None, lgd_title=None,
+        ysz_colors=ysz_colors, label_counts=df_count, figsize=2.2, rotate=None, kind="box", showfliers=False,
+        order=["Unstable Depression", "Unstable Slope", "Unstable Hilltop", "Low & Stable", "Medium & Stable", "High & Stable"]
+    )

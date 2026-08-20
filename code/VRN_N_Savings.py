@@ -92,10 +92,10 @@ def order_ysz(df_group):
               "Medium & Stable",
               "High & Stable",
     ]
-    ysz_actual_list = df_group["YSZ"].unique().tolist()
+    ysz_actual_list = df_group["Stability Zone"].unique().tolist()
     ysz_list = [x for x in ysz_list if x in ysz_actual_list]
 
-    df_group["YSZ"] = pd.Categorical(df_group["YSZ"], ordered=True, categories=ysz_list)
+    df_group["Stability Zone"] = pd.Categorical(df_group["Stability Zone"], ordered=True, categories=ysz_list)
     return(df_group)
 
 
@@ -163,21 +163,18 @@ if __name__ == "__main__":
     # De-identified data used for manuscript figures
     df = pd.read_excel(DATA_FILE, sheet_name="N_Savings")
 
-    # Calculate cost of N using $0.60 per lb N, $1.32 kg N
-    df["cost_per_ha"] = df["N_kg_total"] * 1.32
-
     var = "cost_per_ha"
 
-    df_short = order_ysz(df_short)
+    df = order_ysz(df)
 
     # Fig. 4
-    df_difference = pd.pivot(df_short, index=["PublicFieldID", "Year", "YSZ"], columns="Rate Type", values=var)
+    df_difference = pd.pivot(df, index=["PublicFieldID", "Year", "Stability Zone"], columns="Rate Type", values=var)
     df_difference.reset_index(inplace=True)
     df_difference["Delta"] = df_difference["BAU"] - df_difference["VRN"]
     df_difference["PDelta"] = (df_difference["BAU"] - df_difference["VRN"]) / df_difference["BAU"] * 100.
     ylabel = "Difference in " + var_dict[var]
     legend_var = None
-    xvar = "YSZ"
+    xvar = "Stability Zone"
     xlabel = "Yield Stability Zone"
     yvar = "Delta"
     legend_title = None

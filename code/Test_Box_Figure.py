@@ -1,5 +1,5 @@
 """
-Generate Figure 3 and Supplementary Figure 12 for:
+Generate Figure 3 and Supplementary Figures 4 and 12 for:
 
 Plants as sensors: A scalable subfield nitrogen management reduces fertilizer use
 without a yield penalty across the US Corn Belt.
@@ -10,6 +10,7 @@ Inputs:
 
 Outputs:
     Fig3.png
+    Supp_Fig4.png
     Supp_Fig12a.png
     Supp_Fig12b.png
     Supp_Table13.csv
@@ -220,10 +221,10 @@ def order_ysz(df_group):
               "Medium & Stable",
               "High & Stable",
     ]
-    ysz_actual_list = df_group["YSZ"].unique().tolist()
+    ysz_actual_list = df_group["Stability Zone"].unique().tolist()
     ysz_list = [x for x in ysz_list if x in ysz_actual_list]
 
-    df_group["YSZ"] = pd.Categorical(df_group["YSZ"], ordered=True, categories=ysz_list)
+    df_group["Stability Zone"] = pd.Categorical(df_group["Stability Zone"], ordered=True, categories=ysz_list)
     return(df_group)
 
 
@@ -279,20 +280,8 @@ if __name__ == "__main__":
 
     # Dictionary for y-axis labels.
     var_dict = {
-        'yield': 'Yield (bu $ac^{-1}$)',
-        'yield_kg': 'Yield (kg ha$^{-1}$)',
         'yield_Mg': 'Yield (Mg ha$^{-1}$)',
-        'nue': 'NUE',
         'nue_grain': 'NUE',
-        'nfe': 'NFE',
-        'nup': 'N Uptake (lb $ac^{-1}$)',
-        'nss': 'N Surplus (lb $ac^{-1}$)',
-        'nss_rc': 'N Surplus RC (lb $ac^{-1}$)',
-        # 'yield_Mg_per_N_kg': 'Yield per N Applied (Mg yield/kg N)',
-        # 'yield_kg_per_N_kg': 'Yield per N Applied (kg yield/kg N)',
-        # 'yield_bu_per_N_lb': 'Yield per N Applied (bu yield/lb N)',
-        # 'N_kg_total': 'Total N Applied (kg N/ha)',
-        # 'N_kg_savings': 'N Savings (kg N/ha)',
     }
 
 
@@ -310,11 +299,13 @@ if __name__ == "__main__":
     # Load de-identified test box data used for manuscript analyses.
     df = pd.read_excel(DATA_FILE, sheet_name="Test_Box")
 
+    # Convert kg/ha to Mg/ha
+    df["yield_Mg"] = df["yield_kg"] / 1000.
 
     # Retain only field-year-zone combinations that contain all three
     # nitrogen rate categories (Low, Medium, and High). This ensures
     # that comparisons are made using complete nitrogen response sets.
-    group_cols = ["PublicFieldID", "Year", "YSZ"]
+    group_cols = ["PublicFieldID", "Year", "Stability Zone"]
     df = df.groupby(group_cols).filter(lambda g: g["N_kg_total_generic"].nunique(dropna=True) >= 3)
 
     # Supplemental Figure 12a
@@ -330,7 +321,7 @@ if __name__ == "__main__":
     colors = []
     outfile = os.path.join(OUT_DIR, "Supp_Fig12a.png")
     df2 = df.copy()
-    df2["ID"] = df2.groupby(["PublicFieldID", "Year", "YSZ"], dropna=False, sort=False).ngroup()
+    df2["ID"] = df2.groupby(["PublicFieldID", "Year", "Stability Zone"], dropna=False, sort=False).ngroup()
     df2["N_kg_total_generic"] = pd.Categorical(df2["N_kg_total_generic"], ordered=True,
                                                        categories=["Low", "Medium", "High"])
     df2.drop_duplicates(["PublicFieldID", "Year", "N_kg_total_generic"], inplace=True)
@@ -350,12 +341,13 @@ if __name__ == "__main__":
     colors = []
     outfile = os.path.join(OUT_DIR, "Supp_Fig12b.png")
     df2 = df.copy()
-    df2["ID"] = df2.groupby(["PublicFieldID", "Year", "YSZ"], dropna=False,
+    df2["ID"] = df2.groupby(["PublicFieldID", "Year", "Stability Zone"], dropna=False,
                                             sort=False).ngroup()
+    df3 = df2.loc[df2["N_kg_total_generic"] != "Medium", :].copy()
     yvar = "N_percent_total_delta_from_medium"
     ylabel = "Change in N Rate from Medium (%)"
     outfile = os.path.join(OUT_DIR, "Supp_Fig12b.png")
-    create_scatter(outfile, df2, xvar, yvar, xlabel, ylabel, legend_var, legend_title, colors)
+    create_scatter(outfile, df3, xvar, yvar, xlabel, ylabel, legend_var, legend_title, colors)
 
 
     # Supplementary Table 13.
@@ -371,12 +363,31 @@ if __name__ == "__main__":
     # rate categories using field-year-zone mean values.
     outfile = os.path.join(OUT_DIR, "Fig3.png")
     var = "yield_Mg"
-    df_gmean = df.groupby(["PublicFieldID", "Year", "YSZ", "N_kg_total_generic"], as_index=False)[var].mean()
+    df_gmean = df.groupby(["PublicFieldID", "Year", "Stability Zone", "N_kg_total_generic"], as_index=False)[var].mean()
     df_gmean = order_ysz(df_gmean)
     df_gmean["N_kg_total_generic"] = pd.Categorical(df_gmean["N_kg_total_generic"], ordered=True, categories=["Low", "Medium", "High"])
-    df_counts = df_gmean.groupby(["YSZ"], as_index=False)["PublicFieldID"].count()
+    df_counts = df_gmean.groupby(["Stability Zone"], as_index=False)["PublicFieldID"].count()
     legend_var = "N_kg_total_generic"
-    xvar = "YSZ"
+    xvar = "Stability Zone"
+    xlabel = "Yield Stability Zone"
+    yvar = var
+    ylabel = var_dict[var]
+    legend_title = "N Rate Category"
+    df_gmean.sort_values(legend_var, inplace=True)
+    colors = ["#d95f02", "#1b9e77", "#7570b3"]
+    create_boxplot(outfile, df_gmean, xvar, yvar, xlabel, ylabel, legend_var, legend_title, colors, None, None, label_counts=df_counts)
+
+    # Supplemental Figure 4
+    # Compare NUE among yield stability zones and nitrogen
+    # rate categories using field-year-zone mean values.
+    outfile = os.path.join(OUT_DIR, "Supp_Fig4.png")
+    var = "nue_grain"
+    df_gmean = df.groupby(["PublicFieldID", "Year", "Stability Zone", "N_kg_total_generic"], as_index=False)[var].mean()
+    df_gmean = order_ysz(df_gmean)
+    df_gmean["N_kg_total_generic"] = pd.Categorical(df_gmean["N_kg_total_generic"], ordered=True, categories=["Low", "Medium", "High"])
+    df_counts = df_gmean.groupby(["Stability Zone"], as_index=False)["PublicFieldID"].count()
+    legend_var = "N_kg_total_generic"
+    xvar = "Stability Zone"
     xlabel = "Yield Stability Zone"
     yvar = var
     ylabel = var_dict[var]
