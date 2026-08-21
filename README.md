@@ -199,15 +199,14 @@ Linear mixed-effects model analyses were conducted using the `lmerTest` package.
 
 ## SALUS Model Configuration Files
 
-The `salus/` directory contains example SALUS configuration files used to generate economic optimum nitrogen rate (EONR) recommendations.
+The `salus/` directory contains example SALUS configuration files.
 
 Configuration files may include:
 
 - Weather inputs
 - Soil input files
-- Management files
-- Crop parameter files
-- Simulation control files (experiment file)
+- Management file (experiment file)
+- Crop parameter file
 
 ## Data Availability
 
