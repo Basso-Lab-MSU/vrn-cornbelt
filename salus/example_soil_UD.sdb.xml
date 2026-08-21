@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<SDB>
+  <Soils>
+    <Soil SoilID="186176" SlDesc="Typic Argiaquolls" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.23" CN2="83.0" PondMax="20">
+      <Layer ZLYR="30" LL="0.1575" DUL="0.2988" SAT="0.4264" SHF="1.0" SWCN="0.2812" BD="1.52" OC="2.32" Clay="22" Silt="51" Stones="3" TotN="0.2000" pH="6.7" CaCo="0"/>
+      <Layer ZLYR="38" LL="0.1575" DUL="0.2988" SAT="0.4264" SHF="0.8" SWCN="0.2812" BD="1.52" OC="2.32" Clay="22" Silt="51" Stones="3" TotN="0.2000" pH="6.7" CaCo="0"/>
+      <Layer ZLYR="50" LL="0.1793" DUL="0.3094" SAT="0.3472" SHF="0.8" SWCN="0.0230" BD="1.73" OC="0.14" Clay="32" Silt="46" Stones="3" TotN="0.0125" pH="7.0" CaCo="0"/>
+      <Layer ZLYR="80" LL="0.1793" DUL="0.3094" SAT="0.3472" SHF="0.6" SWCN="0.0230" BD="1.73" OC="0.14" Clay="32" Silt="46" Stones="3" TotN="0.0125" pH="7.0" CaCo="0"/>
+      <Layer ZLYR="100" LL="0.1793" DUL="0.3094" SAT="0.3472" SHF="0.4" SWCN="0.0230" BD="1.73" OC="0.14" Clay="32" Silt="46" Stones="3" TotN="0.0125" pH="7.0" CaCo="0"/>
+      <Layer ZLYR="107" LL="0.1793" DUL="0.3094" SAT="0.3472" SHF="0.2" SWCN="0.0230" BD="1.73" OC="0.14" Clay="32" Silt="46" Stones="3" TotN="0.0125" pH="7.0" CaCo="0"/>
+      <Layer ZLYR="152" LL="0.1378" DUL="0.2677" SAT="0.3019" SHF="0.2" SWCN="0.0251" BD="1.85" OC="0.14" Clay="32" Silt="46" Stones="3" TotN="0.0125" pH="7.9" CaCo="23"/>
+    </Soil>
+  </Soils>
+</SDB>

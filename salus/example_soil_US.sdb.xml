@@ -1,0 +1,13 @@
+<?xml version="1.0" ?>
+<SDB>
+  <Soils>
+    <Soil SoilID="186208" SlDesc="Typic Hapludalfs" Slsour="SSURGO" SCount="USA" SLocation="MI" Salb="0.30" CN2="77.0" PondMax="20">
+      <Layer ZLYR="2" LL="0.0908" DUL="0.2248" SAT="0.4642" SHF="1.0" SWCN="1.31" BD="1.42" OC="0.72" Clay="12" Silt="42" Stones="2" TotN="0.0625" pH="6.5" CaCo="0"/>
+      <Layer ZLYR="10" LL="0.0908" DUL="0.2248" SAT="0.4642" SHF="1.0" SWCN="1.7484" BD="1.42" OC="0.72" Clay="12" Silt="42" Stones="2" TotN="0.0625" pH="6.5" CaCo="0"/>
+      <Layer ZLYR="18" LL="0.0908" DUL="0.2248" SAT="0.4642" SHF="0.8" SWCN="1.7484" BD="1.42" OC="0.72" Clay="12" Silt="42" Stones="2" TotN="0.0625" pH="6.5" CaCo="0"/>
+      <Layer ZLYR="20" LL="0.1531" DUL="0.2838" SAT="0.3434" SHF="0.8" SWCN="0.0681" BD="1.74" OC="0.29" Clay="23" Silt="18" Stones="2" TotN="0.0250" pH="6.5" CaCo="0"/>
+      <Layer ZLYR="30" LL="0.1531" DUL="0.2838" SAT="0.3434" SHF="0.3" SWCN="0.0681" BD="1.74" OC="0.29" Clay="23" Silt="18" Stones="2" TotN="0.0250" pH="6.5" CaCo="0"/>
+      <Layer ZLYR="50" LL="0.1531" DUL="0.2838" SAT="0.3434" SHF="0.1" SWCN="0.0681" BD="1.74" OC="0.29" Clay="23" Silt="18" Stones="2" TotN="0.0250" pH="6.5" CaCo="0"/>
+    </Soil>
+  </Soils>
+</SDB>
